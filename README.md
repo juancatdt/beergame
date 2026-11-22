@@ -39,7 +39,4 @@ earlier single-file simulator, kept so the refactor is tested for exact equivale
 
 ## Licence
 
-MIT.
-
-This is an unofficial reproduction attempt of the setup in Long, Simchi-Levi et al. (arXiv:2605.17036).
-It is not affiliated with the authors, and the licence covers this code only, not the paper.
+Not yet chosen. Add one (for example MIT or Apache-2.0) before making this repository public.
