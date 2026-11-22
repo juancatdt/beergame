@@ -39,4 +39,4 @@ earlier single-file simulator, kept so the refactor is tested for exact equivale
 
 ## Licence
 
-Not yet chosen. Add one (for example MIT or Apache-2.0) before making this repository public.
+MIT
