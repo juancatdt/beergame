@@ -1,0 +1,35 @@
+part A: choose 2001:2030, evaluate 2101:2140
+
+=== CS costs, scenario A  (40 evaluation paths, 634s)
+  oracle (floor)                                       557.8 ±   35.0   ×1.00 oracle
+  Clark-Scarf exact (17, 25, 33, 36)                  1781.1 ±   87.0   ×3.29 oracle
+  best base-stock (18, 26, 34, 37)                    1792.2 ±   85.4   ×3.31 oracle
+  Shang-Song (17, 26, 34, 38)                         1816.2 ±   82.4   ×3.36 oracle
+  planner, known                                      1855.3 ±   85.9   ×3.42 oracle
+  planner, learned                                    2435.8 ±   97.3   ×4.53 oracle
+  orchestrator tuned (constants)                      2609.1 ±   66.0   ×4.87 oracle
+  local tuned                                         2821.8 ±  108.4   ×5.27 oracle
+  orchestrator untuned (gamma 1)                      3086.3 ±   88.1   ×5.76 oracle
+  local untuned (beta 1)                              5427.5 ±  261.5   ×10.13 oracle
+  winner (constants): {'gamma': 0.5, 'safety_weeks': 0, 'theta_orchestrator': 0.1}   grid edge: safety_weeks, theta_orchestrator
+  winner (local): {'beta': 1.0, 'alpha': 1.0, 'theta_local': 0.1}   grid edge: beta, alpha, theta_local
+  claims:
+    PASS  C1 planner-known / exact C-S <= 1.10   [1.042]
+    PASS  C2 Shang-Song / exact C-S <= 1.05   [1.02]
+    PASS  C3 tuned orchestrator / exact C-S >= 1.10   [1.465]
+    PASS  C5 planner-known cheaper than tuned orchestrator (interval excludes 0)   [-753.825]
+
+=== MIT costs, scenario A  (40 evaluation paths, 521s)
+  oracle (floor)                                       271.4 ±   15.5   ×1.00 oracle
+  planner, known                                       557.9 ±   24.1   ×2.09 oracle
+  planner, learned                                     696.3 ±   26.7   ×2.64 oracle
+  best base-stock (16, 27, 38, 43)                     891.6 ±   25.3   ×3.38 oracle
+  orchestrator tuned (constants)                      1043.0 ±   22.8   ×3.99 oracle
+  local tuned                                         1508.8 ±   93.5   ×5.75 oracle
+  orchestrator untuned (gamma 1)                      1663.7 ±   51.6   ×6.34 oracle
+  local untuned (beta 1)                              3394.9 ±  188.8   ×12.99 oracle
+  winner (constants): {'gamma': 0.25, 'safety_weeks': 0, 'theta_orchestrator': 0.1}   grid edge: safety_weeks, theta_orchestrator
+  winner (local): {'beta': 1.0, 'alpha': 0.5, 'theta_local': 0.1}   grid edge: beta, alpha, theta_local
+  claims:
+    PASS  C4 planner-known / best base-stock <= 0.80   [0.626]
+    PASS  C5 planner-known cheaper than tuned orchestrator (interval excludes 0)   [-485.137]

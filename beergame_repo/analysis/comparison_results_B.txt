@@ -1,0 +1,39 @@
+part B: choose 3001:3100, evaluate 3101:3200
+
+=== CS costs, scenario B  (100 evaluation paths, 311s)
+  oracle (floor)                                       294.0 ±   10.1   ×1.00 oracle
+  planner, known                                       428.5 ±   13.9   ×1.47 oracle
+  orchestrator tuned (constants)                       535.1 ±   11.6   ×1.87 oracle
+  orchestrator tuned (scheduled at week 4)             570.0 ±   13.5   ×1.98 oracle
+  planner, learned                                     821.0 ±   27.5   ×2.84 oracle
+  orchestrator untuned (gamma 1)                       867.7 ±   25.8   ×3.03 oracle
+  local tuned                                         1572.8 ±   39.7   ×5.47 oracle
+  local untuned (beta 1)                              1578.9 ±   48.7   ×5.54 oracle
+  planner, fixed:4                                    1742.8 ±   37.7   ×6.14 oracle
+  winner (constants): {'gamma': 0.25, 'safety_weeks': 4, 'theta_orchestrator': 0.1}   grid edge: safety_weeks, theta_orchestrator
+  winner (scheduled): {'gamma': 'steps:0:0.1,4:0.1', 'safety_weeks': 'steps:0:4,4:2'}   grid edge: safety_weeks
+  winner (local): {'beta': 1.0, 'alpha': 1.0, 'theta_local': 0.1}   grid edge: beta, alpha, theta_local
+  claims:
+    PASS  C6 oracle < known < learned < fixed:4   [[294.0, 428.5, 821.0, 1742.8]]
+    FAIL  C7 planner-learned cheaper than tuned orchestrator (interval excludes 0)   [285.96]
+    FAIL  C8a scheduled <= 1.02 x constant   [1.065]
+    PASS  C8b planner-known cheaper than scheduled (interval excludes 0)   [-141.445]
+
+=== MIT costs, scenario B  (100 evaluation paths, 262s)
+  oracle (floor)                                       125.4 ±    4.1   ×1.00 oracle
+  planner, known                                       145.8 ±    4.2   ×1.17 oracle
+  planner, learned                                     178.9 ±    5.5   ×1.44 oracle
+  orchestrator tuned (scheduled at week 4)             231.2 ±    7.0   ×1.87 oracle
+  orchestrator tuned (constants)                       242.0 ±    5.2   ×1.97 oracle
+  planner, fixed:4                                     348.4 ±    6.3   ×2.85 oracle
+  orchestrator untuned (gamma 1)                       448.3 ±   13.0   ×3.68 oracle
+  local tuned                                          887.5 ±   20.1   ×7.24 oracle
+  local untuned (beta 1)                              1039.3 ±   32.5   ×8.58 oracle
+  winner (constants): {'gamma': 0.05, 'safety_weeks': 3, 'theta_orchestrator': 0.3}   grid edge: none
+  winner (scheduled): {'gamma': 'steps:0:0.1,4:0.02', 'safety_weeks': 'steps:0:4,4:4'}   grid edge: gamma, safety_weeks
+  winner (local): {'beta': 1.0, 'alpha': 1.0, 'theta_local': 0.1}   grid edge: beta, alpha, theta_local
+  claims:
+    PASS  C6 oracle < known < learned < fixed:4   [[125.4, 145.8, 178.9, 348.4]]
+    PASS  C7 planner-learned cheaper than tuned orchestrator (interval excludes 0)   [-63.105]
+    PASS  C8a scheduled <= 1.02 x constant   [0.955]
+    PASS  C8b planner-known cheaper than scheduled (interval excludes 0)   [-85.42]

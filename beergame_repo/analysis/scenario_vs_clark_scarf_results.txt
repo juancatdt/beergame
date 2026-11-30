@@ -1,0 +1,25 @@
+
+== textbook cost structure (backlog at customer only, holding falls upstream)
+  (planner, known (Poisson 4) took 54s)
+  (planner, learned (4-week mean) took 54s)
+  (planner, fixed:3 took 52s)
+  Clark-Scarf recursion (predicted)                                        13.20 per week
+  best base-stock levels (18, 25, 33, 36) (searched on other paths)        13.27 per week
+  planner, known (Poisson 4)                                               14.49 per week
+  planner, learned (4-week mean)                                           20.80 per week
+  planner, fixed:3                                                         24.67 per week
+  orchestrator gamma 0.5                                                   26.21 per week
+  local beta 1                                                             56.46 per week
+  oracle (floor)                                                            0.00 per week
+
+== the game as configured (equal holding 0.5, backlog 1 at every stage)
+  (planner, known (Poisson 4) took 48s)
+  (planner, learned (4-week mean) took 44s)
+  (planner, fixed:3 took 46s)
+  best base-stock levels (16, 27, 38, 43) (searched on other paths)         7.36 per week
+  planner, known (Poisson 4)                                                3.33 per week
+  planner, learned (4-week mean)                                            5.30 per week
+  planner, fixed:3                                                          7.78 per week
+  orchestrator gamma 0.5                                                   13.00 per week
+  local beta 1                                                             36.31 per week
+  oracle (floor)                                                            0.00 per week

@@ -1,0 +1,3 @@
+paths 16, futures 20, commit 1: planner minus Clark-Scarf = 0.59 per week (95% interval 0.15 to 1.04); mean ratio 1.051
+paths 16, futures 20, commit 3: planner minus Clark-Scarf = 2.41 per week (95% interval 1.09 to 3.73); mean ratio 1.206
+paths 8, futures 60, commit 1: planner minus Clark-Scarf = 1.01 per week (95% interval 0.52 to 1.51); mean ratio 1.079
